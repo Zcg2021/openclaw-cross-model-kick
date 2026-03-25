@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claude Exhaustion Marker",
+  "description": "Written by the Claude agent when 429 quota exhaustion is detected. Read and deleted by the Gemini watchdog upon recovery.",
+  "type": "object",
+  "required": ["exhaustedAt", "agentId", "lastError"],
+  "properties": {
+    "exhaustedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when quota exhaustion was detected"
+    },
+    "estimatedResumeAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when quota is estimated to reset (exhaustedAt + cooldown)"
+    },
+    "agentId": {
+      "type": "string",
+      "description": "ID of the agent that hit the quota limit"
+    },
+    "pendingTasks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of task descriptions that were interrupted"
+    },
+    "lastError": {
+      "type": "string",
+      "description": "The error message or status that triggered exhaustion"
+    }
+  }
+}
